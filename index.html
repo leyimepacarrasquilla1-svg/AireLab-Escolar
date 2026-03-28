@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AireLab Escolar</title>
+  <style>
+    :root {
+      --bg: #f7fbfa;
+      --surface: #ffffff;
+      --text: #16302b;
+      --muted: #55756f;
+      --line: #d9e7e3;
+      --brand: #167c6b;
+      --brand-2: #0d5e51;
+      --accent: #f4b942;
+      --danger: #d9534f;
+      --warn: #f0ad4e;
+      --ok: #2e8b57;
+      --shadow: 0 12px 30px rgba(22, 48, 43, 0.08);
+      --radius: 22px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #f7fbfa 0%, #eff7f5 100%);
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; }
+
+    .container {
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(247, 251, 250, 0.82);
+      border-bottom: 1px solid rgba(217, 231, 227, 0.85);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--brand) 0%, #1fa58d 100%);
+      display: grid;
+      place-items: center;
+      color: white;
+      box-shadow: var(--shadow);
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover { color: var(--brand-2); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.95rem 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--brand);
+      color: white;
+      box-shadow: 0 12px 24px rgba(22, 124, 107, 0.22);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--brand-2);
+      border: 1px solid var(--line);
+    }
+
+    .hero {
+      padding: 3.2rem 0 2.4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 1.3rem;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      padding: 2rem;
+      background:
+        radial-gradient(circle at top right, rgba(31, 165, 141, 0.16), transparent 32%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255,255,255,0.98));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.4rem 0.7rem;
+      border-radius: 999px;
+      background: #e8f6f2;
+      color: var(--brand-2);
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    h1, h2, h3 { line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 0.8rem; }
+    h1 { font-size: clamp(2.1rem, 4vw, 4rem); }
+    h2 { font-size: clamp(1.5rem, 2.5vw, 2.4rem); }
+    h3 { font-size: 1.08rem; }
+
+    .lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 60ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin: 1.2rem 0 1.4rem;
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+      margin-top: 1.4rem;
+    }
+
+    .mini-point {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 0.95rem;
+    }
+
+    .mini-point strong { display: block; font-size: 1.15rem; margin-bottom: 0.2rem; }
+    .mini-point span { color: var(--muted); font-size: 0.92rem; }
+
+    .hero-side {
+      padding: 1.1rem;
+      display: grid;
+      gap: 0.95rem;
+      background: linear-gradient(180deg, #ffffff, #f5fbf9);
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: white;
+      padding: 1rem;
+    }
+
+    .status-row, .kpis {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .status-row { grid-template-columns: repeat(3, 1fr); }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+
+    .status-box {
+      padding: 0.9rem;
+      border-radius: 18px;
+      color: white;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .status-box small { opacity: 0.86; }
+    .status-box strong { font-size: 1.15rem; }
+    .ok { background: linear-gradient(135deg, var(--ok), #43a56f); }
+    .warn { background: linear-gradient(135deg, var(--warn), #f4bf6c); color: #3f2b08; }
+    .danger { background: linear-gradient(135deg, var(--danger), #ea6f69); }
+
+    .section {
+      padding: 1rem 0 2.6rem;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: end;
+      margin-bottom: 1rem;
+    }
+
+    .section-head p { max-width: 62ch; color: var(--muted); margin: 0.2rem 0 0; }
+
+    .steps, .features, .impact, .team {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .steps { grid-template-columns: repeat(3, 1fr); }
+    .features { grid-template-columns: repeat(3, 1fr); }
+    .impact { grid-template-columns: repeat(4, 1fr); }
+    .team { grid-template-columns: repeat(3, 1fr); }
+
+    .step, .feature, .impact-card, .person {
+      padding: 1.2rem;
+      border-radius: 22px;
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .step-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 0.9rem;
+      background: #eaf6f3;
+      color: var(--brand);
+      font-weight: 800;
+    }
+
+    .feature ul {
+      padding-left: 1rem;
+      margin: 0.6rem 0 0;
+      color: var(--muted);
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1rem;
+    }
+
+    .mock-map, .chart-card, .report-card {
+      padding: 1.1rem;
+      border-radius: 22px;
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .map-canvas {
+      position: relative;
+      min-height: 360px;
+      border-radius: 18px;
+      background:
+        linear-gradient(180deg, rgba(9, 94, 81, 0.04), rgba(9, 94, 81, 0.02)),
+        linear-gradient(90deg, rgba(9, 94, 81, 0.08) 1px, transparent 1px),
+        linear-gradient(rgba(9, 94, 81, 0.08) 1px, transparent 1px);
+      background-size: auto, 42px 42px, 42px 42px;
+      overflow: hidden;
+    }
+
+    .river {
+      position: absolute;
+      inset: 0 auto 0 52%;
+      width: 18%;
+      background: linear-gradient(180deg, rgba(31,165,141,0.18), rgba(31,165,141,0.28));
+      transform: skewX(-10deg);
+      filter: blur(0.2px);
+    }
+
+    .zone {
+      position: absolute;
+      padding: 0.55rem 0.75rem;
+      border-radius: 14px;
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      width: 170px;
+    }
+
+    .zone .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-right: 0.4rem;
+    }
+
+    .zone small { color: var(--muted); display: block; margin-top: 0.35rem; }
+
+    .legend {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      color: var(--muted);
+      margin-top: 0.85rem;
+      font-size: 0.92rem;
+    }
+
+    .legend span::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      margin-right: 0.4rem;
+      vertical-align: middle;
+    }
+    .legend .l-ok::before { background: var(--ok); }
+    .legend .l-warn::before { background: var(--warn); }
+    .legend .l-danger::before { background: var(--danger); }
+
+    .bars {
+      display: grid;
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 78px 1fr 38px;
+      gap: 0.7rem;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .bar {
+      height: 14px;
+      background: #edf4f2;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--brand), #56c3ad);
+    }
+
+    .report-form {
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 0.85rem;
+    }
+
+    label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--brand-2);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      padding: 0.9rem 0.95rem;
+      font: inherit;
+      background: #fbfefd;
+      color: var(--text);
+    }
+
+    textarea { min-height: 96px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      outline: 3px solid rgba(22, 124, 107, 0.12);
+      border-color: var(--brand);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+
+    .notice {
+      display: none;
+      padding: 0.85rem 1rem;
+      border-radius: 16px;
+      background: #e8f6f2;
+      color: var(--brand-2);
+      font-weight: 700;
+      border: 1px solid #cfe9e2;
+      margin-top: 0.8rem;
+    }
+
+    .impact-card strong {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .impact-card p, .person p { margin: 0; color: var(--muted); }
+    .person strong { display: block; margin-bottom: 0.25rem; }
+
+    .footer {
+      padding: 2rem 0 2.6rem;
+      color: var(--muted);
+    }
+
+    .footer-card {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      padding: 1.2rem 1.3rem;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .dashboard,
+      .steps,
+      .features,
+      .impact,
+      .team {
+        grid-template-columns: 1fr;
+      }
+      .hero-points,
+      .status-row,
+      .kpis {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav { align-items: start; flex-direction: column; }
+      .nav-links { width: 100%; }
+      .hero-copy, .hero-side { padding: 1.2rem; }
+      .hero-points,
+      .status-row,
+      .kpis,
+      .form-row { grid-template-columns: 1fr; }
+      .section-head { align-items: start; flex-direction: column; }
+      .zone { width: 150px; }
+      .map-canvas { min-height: 420px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <div class="container nav" aria-label="Navegación principal">
+      <a class="brand" href="#inicio">
+        <div class="brand-badge">AL</div>
+        <div>
+          <div>AireLab Escolar</div>
+          <small style="color: var(--muted); font-weight: 600;">Observatorio estudiantil del aire</small>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#mapa">Mapa de datos</a>
+        <a href="#participa">Reportar</a>
+        <a href="#impacto">Impacto</a>
+        <a href="#equipo">Equipo</a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="panel hero-copy">
+          <span class="eyebrow">🌿 Ciencia ciudadana + cultura maker</span>
+          <h1>Monitoreamos el aire de Quibdó desde la escuela.</h1>
+          <p class="lead">
+            AireLab Escolar convierte humo, polvo y malos olores en datos claros, con sensores de bajo costo y reportes ciudadanos liderados por estudiantes.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#mapa">Ver mapa de zonas críticas</a>
+            <a class="btn btn-secondary" href="#participa">Reportar episodio</a>
+          </div>
+          <div class="hero-points" aria-label="Beneficios principales">
+            <div class="mini-point">
+              <strong>3 pasos</strong>
+              <span>Medir, reportar y actuar</span>
+            </div>
+            <div class="mini-point">
+              <strong>Bajo costo</strong>
+              <span>Sensores accesibles y fáciles de replicar</span>
+            </div>
+            <div class="mini-point">
+              <strong>Tiempo casi real</strong>
+              <span>Visualización simple para toda la comunidad</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel hero-side" aria-label="Resumen del observatorio">
+          <div class="card">
+            <h3>Estado rápido del observatorio</h3>
+            <div class="status-row">
+              <div class="status-box ok">
+                <small>Aire estable</small>
+                <strong>Zona aula</strong>
+              </div>
+              <div class="status-box warn">
+                <small>Atención</small>
+                <strong>Malecón / tránsito</strong>
+              </div>
+              <div class="status-box danger">
+                <small>Reporte alto</small>
+                <strong>Quema cercana</strong>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Indicadores del día</h3>
+            <div class="kpis">
+              <div class="mini-point">
+                <strong>24</strong>
+                <span>Reportes ciudadanos</span>
+              </div>
+              <div class="mini-point">
+                <strong>4</strong>
+                <span>Puntos con sensor</span>
+              </div>
+              <div class="mini-point">
+                <strong>7:00–9:00</strong>
+                <span>Franja crítica</span>
+              </div>
+              <div class="mini-point">
+                <strong>PM2.5</strong>
+                <span>Seguimiento básico</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>¿Qué gana la comunidad?</h3>
+            <p style="margin:0; color: var(--muted);">Datos útiles, rutas preventivas, cultura ambiental y aprendizaje práctico con impacto real.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Cómo funciona</h2>
+            <p>Una experiencia escolar clara, participativa y fácil de sostener en el tiempo.</p>
+          </div>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step-num">1</div>
+            <h3>Medir</h3>
+            <p>Estudiantes instalan sensores de bajo costo en puntos estratégicos del colegio o del barrio para observar partículas, temperatura y humedad.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">2</div>
+            <h3>Reportar</h3>
+            <p>La comunidad registra humo, polvo y malos olores desde el celular, indicando hora, lugar, intensidad y posible origen.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">3</div>
+            <h3>Actuar</h3>
+            <p>Los datos se convierten en mapas, alertas y decisiones preventivas para identificar zonas críticas y promover mejoras.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Qué hace especial a AireLab Escolar</h2>
+            <p>Diseñado para verse bien, navegarse fácil y comunicar valor sin recargar la información.</p>
+          </div>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <h3>Visual y comprensible</h3>
+            <ul>
+              <li>Semáforo ambiental simple</li>
+              <li>Tarjetas con datos clave</li>
+              <li>Mapas fáciles de leer</li>
+            </ul>
+          </article>
+          <article class="feature">
+            <h3>Participativo</h3>
+            <ul>
+              <li>Reportes desde celular</li>
+              <li>Roles estudiantiles claros</li>
+              <li>Vínculo con familias y vecinos</li>
+            </ul>
+          </article>
+          <article class="feature">
+            <h3>Maker y educativo</h3>
+            <ul>
+              <li>Sensores accesibles</li>
+              <li>Aprendizaje práctico</li>
+              <li>Datos para resolver problemas reales</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mapa">
+      <div class="container dashboard">
+        <div class="mock-map">
+          <h2 style="margin-bottom:0.35rem;">Mapa de zonas críticas</h2>
+          <p style="margin-top:0; color:var(--muted);">Visualización demostrativa para ubicar reportes, sensores y puntos de atención.</p>
+          <div class="map-canvas" aria-label="Mapa ilustrativo de zonas críticas">
+            <div class="river"></div>
+            <div class="zone" style="top: 14%; left: 8%;">
+              <div><span class="dot" style="background: var(--ok);"></span><strong>Institución</strong></div>
+              <small>Sensor activo · Nivel estable</small>
+            </div>
+            <div class="zone" style="top: 24%; right: 8%;">
+              <div><span class="dot" style="background: var(--warn);"></span><strong>Vía principal</strong></div>
+              <small>Polvo y tránsito en horas pico</small>
+            </div>
+            <div class="zone" style="bottom: 20%; left: 12%;">
+              <div><span class="dot" style="background: var(--danger);"></span><strong>Punto de olor</strong></div>
+              <small>Reportes frecuentes al atardecer</small>
+            </div>
+            <div class="zone" style="bottom: 12%; right: 10%;">
+              <div><span class="dot" style="background: var(--warn);"></span><strong>Ruta escolar</strong></div>
+              <small>Atención por humo intermitente</small>
+            </div>
+          </div>
+          <div class="legend">
+            <span class="l-ok">Estable</span>
+            <span class="l-warn">Atención</span>
+            <span class="l-danger">Crítico</span>
+          </div>
+        </div>
+
+        <div style="display:grid; gap:1rem;">
+          <div class="chart-card">
+            <h3>Reportes por punto</h3>
+            <div class="bars">
+              <div class="bar-row"><span>Colegio</span><div class="bar"><span style="width:32%"></span></div><strong>8</strong></div>
+              <div class="bar-row"><span>Malecón</span><div class="bar"><span style="width:72%"></span></div><strong>18</strong></div>
+              <div class="bar-row"><span>Mercado</span><div class="bar"><span style="width:56%"></span></div><strong>14</strong></div>
+              <div class="bar-row"><span>Ruta casa</span><div class="bar"><span style="width:48%"></span></div><strong>12</strong></div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3>Qué puede hacer el observatorio</h3>
+            <p style="color:var(--muted); margin-top:0;">Identificar horarios críticos, orientar campañas y mejorar decisiones preventivas en la comunidad educativa.</p>
+            <div class="bars">
+              <div class="bar-row"><span>Alertas</span><div class="bar"><span style="width:68%"></span></div><strong>Alta</strong></div>
+              <div class="bar-row"><span>Participación</span><div class="bar"><span style="width:84%"></span></div><strong>Alta</strong></div>
+              <div class="bar-row"><span>Aprendizaje</span><div class="bar"><span style="width:90%"></span></div><strong>Muy alta</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="participa">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Participa con un reporte</h2>
+            <p>Formulario demostrativo, corto y fácil de completar desde el celular.</p>
+          </div>
+        </div>
+        <div class="report-card">
+          <form class="report-form" id="reportForm">
+            <div class="form-row">
+              <div>
+                <label for="zona">Zona</label>
+                <select id="zona" required>
+                  <option value="">Selecciona una opción</option>
+                  <option>Colegio</option>
+                  <option>Ruta escolar</option>
+                  <option>Vía principal</option>
+                  <option>Barrio / comunidad</option>
+                </select>
+              </div>
+              <div>
+                <label for="episodio">Tipo de episodio</label>
+                <select id="episodio" required>
+                  <option value="">Selecciona una opción</option>
+                  <option>Mal olor</option>
+                  <option>Humo</option>
+                  <option>Polvo</option>
+                  <option>Combinado</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="intensidad">Intensidad</label>
+                <select id="intensidad" required>
+                  <option value="">Selecciona una opción</option>
+                  <option>Leve</option>
+                  <option>Media</option>
+                  <option>Fuerte</option>
+                </select>
+              </div>
+              <div>
+                <label for="hora">Hora aproximada</label>
+                <input id="hora" type="time" required />
+              </div>
+            </div>
+            <div>
+              <label for="detalle">Descripción breve</label>
+              <textarea id="detalle" placeholder="Ejemplo: se percibió humo cerca de la vía principal y mal olor durante 20 minutos."></textarea>
+            </div>
+            <div>
+              <button class="btn btn-primary" type="submit">Enviar reporte</button>
+            </div>
+          </form>
+          <div class="notice" id="notice">Reporte enviado. En una versión conectada, este dato alimentaría el observatorio en tiempo casi real.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="impacto">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Impacto esperado</h2>
+            <p>Una solución escolar que mezcla ciencia, participación e innovación práctica.</p>
+          </div>
+        </div>
+        <div class="impact">
+          <article class="impact-card">
+            <strong>Datos</strong>
+            <p>Información útil para identificar patrones, horarios y puntos críticos.</p>
+          </article>
+          <article class="impact-card">
+            <strong>Prevención</strong>
+            <p>Más capacidad para tomar decisiones antes de que el problema empeore.</p>
+          </article>
+          <article class="impact-card">
+            <strong>Aprendizaje</strong>
+            <p>Estudiantes que resuelven problemas reales con tecnología accesible.</p>
+          </article>
+          <article class="impact-card">
+            <strong>Comunidad</strong>
+            <p>Mayor cultura ambiental y participación ciudadana en Quibdó.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="equipo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Equipo y aliados</h2>
+            <p>La web puede mostrar claramente quiénes participan y cómo se sostiene la iniciativa.</p>
+          </div>
+        </div>
+        <div class="team">
+          <article class="person">
+            <strong>Estudiantes líderes</strong>
+            <p>Instalan sensores, analizan datos y socializan hallazgos con la comunidad.</p>
+          </article>
+          <article class="person">
+            <strong>Docentes</strong>
+            <p>Orientan el proceso, integran el proyecto al aula y acompañan la toma de decisiones.</p>
+          </article>
+          <article class="person">
+            <strong>Familias y comunidad</strong>
+            <p>Reportan episodios, validan información y ayudan a convertir los hallazgos en acciones.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-card">
+      <div>
+        <strong style="display:block; margin-bottom:0.2rem;">AireLab Escolar</strong>
+        <span>Web demostrativa para presentar la solución “Observatorio estudiantil + sensores de bajo costo”.</span>
+      </div>
+      <a class="btn btn-secondary" href="#inicio">Volver arriba</a>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('reportForm');
+    const notice = document.getElementById('notice');
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      notice.style.display = 'block';
+      form.reset();
+      notice.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+</body>
+</html>
